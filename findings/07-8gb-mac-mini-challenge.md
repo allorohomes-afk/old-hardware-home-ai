@@ -1,6 +1,6 @@
 # 07. Which model should an 8 GB Mac mini run?
 
-Measured 1–2 December 2026 on a 2023 Mac mini M2 with 8 GB of memory. **Short answer: IBM Granite 4.0 H-Tiny.** It
+Measured 1–2 December 2026 on a 2023 Mac mini M2 with 8 GB of memory. **Every raw result is in [`bench/results/mini-challenge/`](../bench/results/mini-challenge/)**, so you can check any number here. **Short answer: IBM Granite 4.0 H-Tiny.** It
 passed 4 of our 5 coding tasks and stayed quick on long prompts. Models bigger than the mini's memory did pass tasks,
 but at 0.2–1.6 tokens per second, which is too slow to use.
 
