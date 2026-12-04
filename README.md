@@ -32,6 +32,7 @@ what fails.
 | Cooling won't make a locked laptop faster | Our 2013 laptop's turbo boost is locked off in firmware; it holds 2.5 GHz under load at 82–85 °C either way. | [findings/03](findings/03-laptop-boost-locked.md) |
 | Check speculative decoding is really on | Our first test showed no gain, but the server wasn't actually guessing (a flag changed in llama.cpp). Rerun pending; the page shows how to check. | [findings/04](findings/04-speculative-decoding.md) |
 | Used servers: RAM, battery, CPU | Our used tower server's RAM had come loose in shipping, its BIOS battery was dead, and its CPU turned out to be a Pentium with no AVX. Check all three. | [findings/05](findings/05-used-server-first-boot.md) |
+| An 8 GB Mac needs a model that fits | On a 2023 Mac mini M2 with 8 GB, IBM Granite 4.0 H-Tiny passed **4 of 5** coding tasks and wrote 13–32 tok/s. Models bigger than memory (gpt-oss-20b, Qwen3 30B-A3B) passed tasks too, but at **0.2–1.6 tok/s**. | [findings/07](findings/07-8gb-mac-mini-challenge.md) |
 | Power is cheap | An old tower server should idle around 25–35 W, about **$35–45 a year** (estimate, measurement pending). | [findings/06](findings/06-power-draw.md) |
 
 ## Standing on shoulders
