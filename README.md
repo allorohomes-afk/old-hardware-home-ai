@@ -30,8 +30,9 @@ what fails.
 | Pick the model before the hardware | IBM Granite 4.0 H-Tiny (7B in size, only ~1B working at a time) wrote about **1.7× faster** than Llama 3.2 3B on the same machines, and held its speed far better in long chats. It needs more RAM (about 7 GB). On a 2013 8 GB laptop, Granite and Liquid AI's LFM2-8B-A1B (same idea) wrote 4.6 and 5.1 tok/s against 1.0 for a regular 8B model; in long chats Granite held up better (2.5 vs 1.5 tok/s at 16k tokens). The old-desktop comparison is being rerun under identical conditions. | [findings/01](findings/01-speeds-on-old-machines.md) |
 | Old AMD laptops have a RAM trap | Many 2012–2014 AMD laptops only see **half** of a modern 8 GB stick. Check the chip count before you buy. | [findings/02](findings/02-ram-trap-old-amd-laptops.md) |
 | Cooling won't make a locked laptop faster | Our 2013 laptop's turbo boost is locked off in firmware; it holds 2.5 GHz under load at 82–85 °C either way. | [findings/03](findings/03-laptop-boost-locked.md) |
-| Check speculative decoding is really on | Our first test showed no gain, but the server wasn't actually guessing (a flag changed in llama.cpp). Rerun pending; the page shows how to check. | [findings/04](findings/04-speculative-decoding.md) |
+| Check speculative decoding is really on | Our first laptop test showed no gain, but the server wasn't actually guessing (a flag changed in llama.cpp). On a 2016 graphics card it now works: a 27B model with its own MTP guesser wrote **22–27 tok/s instead of 13–14.5**. The laptop rerun is still pending. | [findings/04](findings/04-speculative-decoding.md) |
 | Used servers: RAM, battery, CPU | Our used tower server's RAM had come loose in shipping, its BIOS battery was dead, and its CPU turned out to be a Pentium with no AVX. Check all three. | [findings/05](findings/05-used-server-first-boot.md) |
+| A used Xeon is a cheap, big upgrade | Swapping that Pentium for a used Xeon E3-1241 v3 made prompt reading on the CPU **18× faster** and one full request **21× faster** (314 s → 14.6 s). Writing only got 4× faster before it hit the memory's speed limit, and the old software had to be rebuilt to use the new chip. | [findings/08](findings/08-pentium-to-xeon-swap.md) |
 | An 8 GB Mac needs a model that fits | On a 2023 Mac mini M2 with 8 GB, IBM Granite 4.0 H-Tiny passed **4 of 5** coding tasks and wrote 13–32 tok/s. Models bigger than memory (gpt-oss-20b, Qwen3 30B-A3B) passed tasks too, but at **0.2–1.6 tok/s**. | [findings/07](findings/07-8gb-mac-mini-challenge.md) |
 | Power is cheap | An old tower server should idle around 25–35 W, about **$35–45 a year** (estimate, measurement pending). | [findings/06](findings/06-power-draw.md) |
 
@@ -59,7 +60,8 @@ lists what we used, what it did for us, and how to support it.
 1. **Any 64-bit PC from about 2012 on, with 8–16 GB RAM.** RAM matters more than CPU speed: it decides how big
    a model you can load. 16 GB lets you run 7–8B models; 8 GB is comfortable for 3–4B models.
 2. **Check for AVX** (`grep -o avx /proc/cpuinfo | head -1` on Linux). Every machine in our tables has it.
-   CPUs without AVX (some Pentium and Celeron models) are much slower for AI.
+   CPUs without AVX (some Pentium and Celeron models) are much slower for AI: swapping ours for a used Xeon
+   made prompt reading 18× faster ([findings/08](findings/08-pentium-to-xeon-swap.md)).
 3. **Install Ubuntu Server** (free), then [llama.cpp](https://github.com/ggml-org/llama.cpp) or
    [Ollama](https://ollama.com) (both free).
 4. **Start with a small model:** IBM Granite 4.0 H-Tiny, Qwen3 4B Instruct or Llama 3.2 3B, at the Q4_K_M

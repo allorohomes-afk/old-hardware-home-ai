@@ -1,6 +1,7 @@
 # 04. Speculative decoding on a slow CPU
 
-**Status: incomplete. Our first run did not measure what we meant it to. A clean rerun is pending.**
+**Status: the laptop test below didn't measure what we meant it to, and the laptop has been out of service since, so
+its rerun is still pending. On a graphics card, speculative decoding now works for us: see the update at the end.**
 
 ## The idea
 
@@ -41,3 +42,30 @@ gain, possibly a loss. But that's a prediction, not a measurement, and we'll rep
 
 If you try this yourself: **check that the server reports accepted guesses** (`draft_n_accepted` in the
 `/completion` timings). If it doesn't, speculation isn't running, whatever your flags say.
+
+## Update, 26–30 November 2026: it works on a 2016 graphics card
+
+We got speculative decoding running on our used tower server's **NVIDIA Quadro P6000** (Pascal, 2016, 24 GB), with a
+27B coding model built on Qwen3.8 that ships with its own **MTP** head (multi-token prediction: the model carries a
+small built-in "guesser", so no separate helper model is needed).
+
+- llama.cpp build b052049, `--spec-type draft-mtp`, q8_0 KV cache, one slot (`--parallel 1`), 128k context,
+  Q4_K_M weights, about 22.9 GB of the card's memory.
+
+| Round | Writing tok/s | Guesses accepted |
+|---|---:|---:|
+| MTP off | 13.2–14.5 | – |
+| MTP on | **21.7–27** | 69–93% |
+
+That's roughly **1.5–2× faster writing**, measured over several coding requests across those days (the ranges are
+across different requests, not repeated runs of one prompt, so the exact gain depends on what you ask).
+
+Two things we learned:
+
+1. **Check the accepted count**, as above. With MTP really on, the server's timings show `draft_n` and
+   `draft_n_accepted`; ours accepted 118–277 of 171–315 guesses per request.
+2. **Keep one slot at long context.** With llama.cpp's default of 4 parallel slots at 128k context, the extra
+   memory overflowed the card and writing fell to **5–6 tok/s**, slower than with MTP off. `--parallel 1` fixed it.
+
+This doesn't answer the original question (does it help on a slow CPU?). That still needs the laptop rerun with
+`tools/spec-test.sh`. We'll update this page when it's done.

@@ -59,6 +59,11 @@ for the first setup. Check every video port on the back before buying an adapter
   write at roughly the same speed as other DDR3 machines (see findings/01), with faster prompt reading and room for
   bigger models. We'll measure before and after.
 
+- **Update, December 2026:** we did both. The T20 now has 32 GB (4 × 8 GB DDR3-1600 ECC unbuffered) and a used
+  **Xeon E3-1241 v3** (4 cores / 8 threads, AVX2). Prompt reading on the CPU got about 18× faster and writing about
+  4× faster, as predicted, writing then hit the memory's speed limit. Full before-and-after numbers, and the two BIOS
+  settings that were off after the swap, are in [findings/08](08-pentium-to-xeon-swap.md).
+
 **Lesson:** "used tower server" doesn't mean "Xeon". **Ask the seller for the exact CPU model** (or a photo of the
 system information screen) before buying.
 
