@@ -1,6 +1,6 @@
 # 05. First boot of a used tower server (Dell PowerEdge T20)
 
-Used entry-level tower servers like the Dell PowerEdge T20 (2014) are cheap, quiet, take up to 32 GB of ECC
+Used entry-level tower servers like the Dell PowerEdge T20 (2013) are inexpensive, quiet, take up to 32 GB of ECC
 RAM, and many were sold with a Xeon CPU with AVX2 (ours wasn't; see Problem 4). They make good home AI boxes.
 Ours arrived with one 4 GB stick, a 1 TB hard drive and a small graphics card.
 
